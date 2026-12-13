@@ -13,7 +13,7 @@ function cabeceras(extra?: Record<string, string>): HeadersInit {
   return { "x-sitio-signature": process.env.SITIO_SIGNING_SECRET ?? "", accept: "application/json", ...extra };
 }
 
-/** Catalogo de respaldo (copia del verano 2027): se usa solo si la API no responde. Sus grupos no se pueden elegir. */
+/** Catalogo de respaldo (copia de la oferta de enero de 2027): se usa solo si la API no responde. Sus grupos no se pueden elegir. */
 const CATALOGO_RESPALDO = (respaldo as { cursos: Curso[] }).cursos;
 
 /** Cursos publicados con sus grupos. Se refresca cada 5 minutos; si la API falla, sale el respaldo. */

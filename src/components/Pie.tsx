@@ -24,7 +24,7 @@ function LlamadaInscripcion() {
         <div className="cta-grid">
           <div className="cta-texto">
             <h2 id="cta-titulo" className="headline">
-              El verano 2027 empieza el 4 de enero. <em>Separa tu cupo.</em>
+              Empezamos el 16 de enero de 2027. <em>Separa tu cupo.</em>
             </h2>
             <p style={{ maxWidth: "52ch" }}>Grupos pequeños, clases en vivo por Google Meet y la grabación de cada clase. Te inscribes en minutos y coordinamos el pago por WhatsApp.</p>
             <div className="fila">

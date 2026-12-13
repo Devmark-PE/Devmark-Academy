@@ -9,7 +9,7 @@ export async function GET() {
   const { cursos } = await obtenerCursos();
   const cuerpo = `# DEVMARK Academy
 
-> Academia peruana de cursos online y en vivo de inteligencia artificial, programación y finanzas con IA, para niños, adolescentes y adultos. Es parte de DEVMARK (${WEB}), agencia de desarrollo web y software con sede en Lima, Perú. Hay cursos regulares, cursos de verano y clases privadas.
+> Academia peruana de cursos online y en vivo de inteligencia artificial, y programación, para niños, adolescentes y adultos. Es parte de DEVMARK (${WEB}), agencia de desarrollo web y software con sede en Lima, Perú. Hay cursos grupales y clases privadas.
 
 ## Datos
 

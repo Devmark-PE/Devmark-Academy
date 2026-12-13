@@ -52,7 +52,7 @@ export type Curso = {
 export const PUBLICOS: { clave: Publico; nombre: string; edades: string; texto: string; devi: string }[] = [
   { clave: "NINOS", nombre: "Niños", edades: "8 a 12 años", texto: "Crean cuentos, juegos y su primera IA, jugando y con reglas para usarla seguro.", devi: "/marca/devi/devi-patitas-saludo.svg" },
   { clave: "ADOLESCENTES", nombre: "Adolescentes", edades: "13 a 17 años", texto: "Estudian mejor con IA, programan en Python y publican su primera web o app.", devi: "/marca/devi/devi-patitas-senalando.svg" },
-  { clave: "ADULTOS", nombre: "Adultos", edades: "18 años o más", texto: "IA para el trabajo, el negocio y las finanzas, y programación desde cero.", devi: "/marca/devi/devi-completo-saludo.svg" },
+  { clave: "ADULTOS", nombre: "Adultos", edades: "18 años o más", texto: "IA para el trabajo, el negocio y el marketing, y programación con IA.", devi: "/marca/devi/devi-completo-saludo.svg" },
 ];
 export const NOMBRE_PUBLICO: Record<Publico, string> = { NINOS: "Niños", ADOLESCENTES: "Adolescentes", ADULTOS: "Adultos" };
 export const NOMBRE_TEMA: Record<Tema, string> = { IA: "Inteligencia artificial", PROGRAMACION: "Programación", ECONOMIA: "Economía y finanzas", TECNOLOGIA: "Tecnología" };

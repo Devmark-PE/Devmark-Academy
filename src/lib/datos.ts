@@ -20,7 +20,7 @@ export const REDES = [
 
 export const RUTAS = [
   { href: "/cursos/", nombre: "Cursos" },
-  { href: "/verano/", nombre: "Verano 2027" },
+  { href: "/verano/", nombre: "Horarios 2027" },
   { href: "/clases-privadas/", nombre: "Clases privadas" },
   { href: "/como-funciona/", nombre: "Cómo funciona" },
   { href: "/docentes/", nombre: "Docentes" },

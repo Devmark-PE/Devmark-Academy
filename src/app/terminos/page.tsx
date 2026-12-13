@@ -18,13 +18,12 @@ export default function Terminos() {
       <section className="panel panel-paper">
         <div className="panel-inner prosa legal">
           <h2>Inscripción</h2>
-          <p>La inscripción se hace en este sitio y se confirma cuando el equipo registra el pago de la matrícula o el pago completo. Un menor de edad solo puede inscribirse a través de su madre, padre o apoderado mayor de edad.</p>
+          <p>La inscripción se hace en este sitio y se confirma cuando el equipo registra el pago del primer mes o el pago completo. Un menor de edad solo puede inscribirse a través de su madre, padre o apoderado mayor de edad.</p>
           <h2>Precios y pagos</h2>
           <ul>
             <li>Los precios están en soles y se muestran en la ficha de cada curso.</li>
-            <li>Se puede pagar matrícula y cuotas, o todo junto antes del inicio con un descuento. Las cuotas vencen en las fechas que se indican al inscribirte.</li>
+            <li>No hay matrícula: se paga por mes, o todo el curso junto antes del inicio con 10 % menos. Las cuotas vencen en las fechas que se indican al inscribirte.</li>
             <li>El pago se coordina por WhatsApp (+51 975 646 074) con el equipo de DEVMARK Academy. Este sitio no cobra ni guarda datos de tarjetas.</li>
-            <li>Los descuentos no se suman entre sí: se aplica el mayor.</li>
           </ul>
           <h2>Grupos y clases</h2>
           <ul>

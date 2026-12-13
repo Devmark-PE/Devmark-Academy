@@ -3,23 +3,23 @@ import { Boton, Titular } from "@/components/piezas";
 import { JsonLd, preguntasLd } from "@/components/JsonLd";
 import { TarjetaCurso } from "@/components/TarjetaCurso";
 import { WhatsAppIcono } from "@/components/iconos-marca";
-import { PUBLICOS, fechaLarga } from "@/lib/academia";
+import { PUBLICOS } from "@/lib/academia";
 import { WHATSAPP_CONSULTA } from "@/lib/datos";
 import { obtenerCursos } from "@/lib/erp";
-import { CICLOS, PREGUNTAS } from "@/lib/contenido";
+import { PRECIOS, PREGUNTAS } from "@/lib/contenido";
 
 export const revalidate = 300;
 
-const BANDA = ["IA para tu trabajo", "Python e IA", "Scratch", "IA para tus estudios", "Finanzas con IA", "Crea tu videojuego", "Automatiza con IA", "Excel con IA"];
+const BANDA = ["IA para tu trabajo", "Python e IA", "IA para tus estudios", "Crea tu videojuego", "Automatiza con IA", "IA para tu negocio", "Desarrollo con IA", "Mi primera aventura con IA"];
 
 const COMO = [
   ["En vivo por Google Meet", "Clases con el docente, no videos sueltos: preguntas, práctica y correcciones en el momento."],
-  ["Grupos pequeños", "De 6 a 10 niños, de 6 a 12 adolescentes y hasta 20 adultos, para que nadie se quede atrás."],
+  ["Grupos pequeños", "Hasta 8 niños, 10 adolescentes o 15 adultos por grupo, para que nadie se quede atrás."],
   ["Cada clase grabada", "Si faltas, ves la grabación. Tareas, notas y avance quedan en tu portal."],
   ["Proyecto y certificado", "Cada curso termina con algo hecho por ti y un certificado de DEVMARK Academy."],
 ] as const;
 
-/** Portada: que es la academia, rutas por edad, cursos destacados, el verano 2027, como son las clases y preguntas. */
+/** Portada: que es la academia, rutas por edad, cursos destacados, los precios de apertura, como son las clases y preguntas. */
 export default async function Portada() {
   const { cursos } = await obtenerCursos();
   const destacados = cursos.filter((c) => c.destacado).slice(0, 6);
@@ -39,18 +39,18 @@ export default async function Portada() {
                     <path d="M7 3v4M17 3v4M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" />
                   </svg>
                 </span>
-                Verano 2027 · inscripciones abiertas
+                Inicio 2027 · cupos limitados
               </span>
               <h1 className="display entra-2">
                 Aprende <em>inteligencia artificial</em> en vivo, con proyectos reales.
               </h1>
-              <p className="lead blando entra-3">Cursos online para niños, adolescentes y adultos: IA para el trabajo y los estudios, programación y finanzas, con docentes de DEVMARK y grupos pequeños.</p>
+              <p className="lead blando entra-3">Cursos online para niños, adolescentes y adultos: IA para el trabajo y los estudios, y programación. Precio de apertura desde S/ 1 al día, porque aprender IA no tiene que ser un límite.</p>
               <div className="fila entra-3">
                 <Boton href="/cursos/" variante="light">
                   Ver los cursos
                 </Boton>
                 <Boton href="/verano/" variante="glass" icono="calendario">
-                  Calendario del verano
+                  Horarios y precios
                 </Boton>
               </div>
             </div>
@@ -69,7 +69,7 @@ export default async function Portada() {
                 {/* eslint-disable-next-line @next/next/no-img-element -- icono de Devi */}
                 <img src="/marca/devi/devi-patitas-pensando.svg" alt="" width={44} height={43} />
                 <div>
-                  <b>Primer día: 4 de enero</b>
+                  <b>Clase abierta gratis: 15 de enero</b>
                   <span>Grupos pequeños por edad</span>
                 </div>
               </div>
@@ -137,17 +137,14 @@ export default async function Portada() {
 
       <section className="panel panel-ink">
         <div className="panel-inner">
-          <Titular bajada="Tres ciclos de cuatro semanas. En enero y febrero, los niños y adolescentes en las mañanas; en marzo pasan a sábado. Los adultos, de noche.">
-            Verano 2027, <em>de enero a marzo</em>
+          <Titular bajada="Empezamos con precios al alcance de todos: aprender IA no tiene que ser un límite. Tres clases por semana, en vivo.">
+            Precios de <em>apertura</em>
           </Titular>
           <ol className="ciclos">
-            {CICLOS.map((c) => (
-              <li key={c.nombre} className="ciclo aparece">
-                <span className="ciclo-n">{c.nombre}</span>
-                <b>
-                  {fechaLarga(c.inicio)} al {fechaLarga(c.fin)}
-                </b>
-                <span className="blando">{c.nota}</span>
+            {PRECIOS.map(([publico, precio]) => (
+              <li key={publico} className="ciclo aparece">
+                <span className="ciclo-n">{publico}</span>
+                <b>{precio}</b>
               </li>
             ))}
           </ol>

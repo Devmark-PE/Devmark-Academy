@@ -7,7 +7,7 @@ import { obtenerCursos } from "@/lib/erp";
 
 export const metadata: Metadata = {
   title: "Cursos de IA y programación",
-  description: "Todos los cursos de DEVMARK Academy para niños, adolescentes y adultos: inteligencia artificial, programación y finanzas con IA, online y en vivo.",
+  description: "Todos los cursos de DEVMARK Academy para niños, adolescentes y adultos: inteligencia artificial, y programación, online y en vivo.",
   alternates: { canonical: "/cursos/" },
 };
 

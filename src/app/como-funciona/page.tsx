@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CabeceraPagina } from "@/components/CabeceraPagina";
 import { JsonLd, preguntasLd } from "@/components/JsonLd";
 import { Boton } from "@/components/piezas";
-import { DESCUENTOS, PREGUNTAS } from "@/lib/contenido";
+import { PREGUNTAS } from "@/lib/contenido";
 
 export const metadata: Metadata = {
   title: "Cómo funciona",
@@ -62,19 +62,13 @@ export default function ComoFunciona() {
             </div>
             <div className="apilado-chico">
               <div className="card">
-                <h3>Matrícula y cuotas</h3>
-                <p className="blando">La matrícula (S/ 50) reserva tu cupo. Las cuotas vencen al inicio del curso y cada dos semanas, siempre antes de la última clase.</p>
+                <h3>Pago por mes</h3>
+                <p className="blando">Sin matrícula. Pagas cada mes del curso: el primero reserva tu cupo.</p>
               </div>
               <div className="card">
                 <h3>Pago completo</h3>
-                <p className="blando">Un solo pago antes del inicio, sin matrícula y con 10 % menos que la matrícula y las cuotas.</p>
+                <p className="blando">Un solo pago antes del inicio, con 10 % menos.</p>
               </div>
-              {DESCUENTOS.map(([t, d]) => (
-                <div key={t} className="card">
-                  <h3>{t}</h3>
-                  <p className="blando">{d}</p>
-                </div>
-              ))}
             </div>
           </div>
           <div>

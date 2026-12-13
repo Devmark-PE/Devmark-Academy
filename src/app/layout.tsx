@@ -14,13 +14,13 @@ const cuerpo = Schibsted_Grotesk({ subsets: ["latin"], weight: ["400", "500", "6
 const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: "italic", variable: "--font-serif", display: "swap" });
 
 const DESCRIPCION =
-  "Cursos online y en vivo de inteligencia artificial y programación para niños, adolescentes y adultos: IA para tu trabajo, IA para tus estudios, Python, Scratch, finanzas con IA y más. Verano 2027 desde el 4 de enero.";
+  "Cursos online y en vivo de inteligencia artificial y programación para niños, adolescentes y adultos: IA para tu trabajo, IA para tus estudios, Python y más. Desde el 16 de enero de 2027, con precio de apertura desde S/ 1 al día.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(URL_BASE),
   title: { default: "DEVMARK Academy · Cursos de IA y programación en vivo", template: "%s · DEVMARK Academy" },
   description: DESCRIPCION,
-  keywords: ["cursos de inteligencia artificial", "curso de IA para el trabajo", "IA para niños", "cursos de verano 2027 Lima", "vacaciones útiles programación", "curso de Python", "Scratch para niños", "cursos online en vivo Perú", "DEVMARK Academy"],
+  keywords: ["cursos de inteligencia artificial", "curso de IA para el trabajo", "IA para niños", "cursos de IA 2027 Lima", "vacaciones útiles programación", "curso de Python", "videojuegos con IA para niños", "cursos online en vivo Perú", "DEVMARK Academy"],
   applicationName: "DEVMARK Academy",
   authors: [{ name: "DEVMARK", url: WEB }],
   publisher: "DEVMARK",

@@ -4,50 +4,38 @@ import { CabeceraPagina } from "@/components/CabeceraPagina";
 import { Boton } from "@/components/piezas";
 import { NOMBRE_PUBLICO, fechaLarga, formatoPrecio, textoDias, type Curso, type Grupo } from "@/lib/academia";
 import { obtenerCursos } from "@/lib/erp";
-import { CICLOS, DESCUENTOS } from "@/lib/contenido";
+import { PRECIOS } from "@/lib/contenido";
 
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Cursos de verano 2027",
-  description: "Cursos de verano 2027 de inteligencia artificial y programación para niños, adolescentes y adultos, online y en vivo: del 4 de enero al 27 de marzo, con todos los horarios y precios.",
+  title: "Horarios y precios 2027",
+  description: "Horarios y precios de los cursos de inteligencia artificial y programación de DEVMARK Academy desde enero de 2027, online y en vivo, desde S/ 1 al día.",
   alternates: { canonical: "/verano/" },
 };
 
-/** El calendario completo del verano 2027: cada ciclo con todos sus grupos, por hora. */
+/** Todos los grupos, por hora. La ruta sigue siendo /verano/ para no romper enlaces. */
 export default async function Verano() {
   const { cursos } = await obtenerCursos();
-  const filas: { curso: Curso; grupo: Grupo }[] = cursos.flatMap((curso) => curso.grupos.map((grupo) => ({ curso, grupo })));
+  const filas: { curso: Curso; grupo: Grupo }[] = cursos
+    .flatMap((curso) => curso.grupos.map((grupo) => ({ curso, grupo })))
+    .sort((a, b) => (a.grupo.horaInicio + a.grupo.inicio).localeCompare(b.grupo.horaInicio + b.grupo.inicio));
 
   return (
     <>
       <CabeceraPagina
-        migas={[{ nombre: "Verano 2027", href: "/verano/" }]}
-        bajada="Tres ciclos de cuatro semanas, del 4 de enero al 27 de marzo. Online y en vivo por Google Meet, con la grabación de cada clase."
+        migas={[{ nombre: "Horarios 2027", href: "/verano/" }]}
+        bajada="Empezamos el 16 de enero, con clase abierta gratis el viernes 15 a las 19:00. Tres clases por semana, online y en vivo, con la grabación de cada una."
         acciones={
           <Boton href="/inscripcion/" variante="light">
             Inscribirme
           </Boton>
         }
       >
-        Verano 2027, <em>de enero a marzo</em>
+        Horarios 2027, <em>desde enero</em>
       </CabeceraPagina>
-      {CICLOS.map((ciclo) => {
-        const delCiclo = filas
-          .filter(({ grupo }) => grupo.ciclo?.endsWith(ciclo.nombre))
-          .sort((a, b) => (a.grupo.horaInicio + a.grupo.inicio).localeCompare(b.grupo.horaInicio + b.grupo.inicio));
-        return (
-          <section key={ciclo.nombre} className="panel panel-mist">
-            <div className="panel-inner">
-              <div className="cabeza-seccion">
-                <h2 className="headline">
-                  {ciclo.nombre}: <em>{fechaLarga(ciclo.inicio)} al {fechaLarga(ciclo.fin)}</em>
-                </h2>
-                <p className="lead blando">{ciclo.nota}</p>
-              </div>
-              {delCiclo.length === 0 ? (
-                <p className="blando">Pronto publicamos los grupos de este ciclo.</p>
-              ) : (
+      <section className="panel panel-mist">
+        <div className="panel-inner">
                 <div className="tabla-wrap">
                   <table className="tabla">
                     <thead>
@@ -56,14 +44,14 @@ export default async function Verano() {
                         <th scope="col">Para</th>
                         <th scope="col">Días y hora (Lima)</th>
                         <th scope="col">Fechas</th>
-                        <th scope="col">Desde</th>
+                        <th scope="col">Curso completo</th>
                         <th scope="col">
                           <span className="sr">Inscripción</span>
                         </th>
                       </tr>
                     </thead>
                     <tbody>
-                      {delCiclo.map(({ curso, grupo }) => (
+                      {filas.map(({ curso, grupo }) => (
                         <tr key={grupo.id}>
                           <td>
                             <Link href={`/cursos/${curso.slug}/`}>{curso.nombre}</Link>
@@ -92,21 +80,18 @@ export default async function Verano() {
                     </tbody>
                   </table>
                 </div>
-              )}
-            </div>
-          </section>
-        );
-      })}
+        </div>
+      </section>
       <section className="panel panel-paper">
         <div className="panel-inner">
           <div className="cabeza-seccion">
             <h2 className="headline">
-              Descuentos del <em>verano</em>
+              Precios de <em>apertura</em>
             </h2>
-            <p className="lead blando">No se suman: se aplica el mayor. Se confirman al coordinar el pago por WhatsApp.</p>
+            <p className="lead blando">Por mes y sin matrícula. Pagando todo el curso de una vez, 10 % menos.</p>
           </div>
           <div className="rejilla-3">
-            {DESCUENTOS.map(([t, d]) => (
+            {PRECIOS.map(([t, d]) => (
               <div key={t} className="card">
                 <h3>{t}</h3>
                 <p className="blando">{d}</p>
