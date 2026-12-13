@@ -7,6 +7,13 @@ const nextConfig: NextConfig = {
   // Todas las rutas terminan en "/", como devi.devmarkpe.com: una sola direccion canonica por pagina.
   trailingSlash: true,
   poweredByHeader: false,
+  // Presentaciones de clase (public/presentaciones, ver publicar-en-web.mjs --academy en ERP-Devmark): app de una sola pagina.
+  async rewrites() {
+    return [
+      { source: "/presentaciones", destination: "/presentaciones/index.html" },
+      { source: "/presentaciones/:id([a-z0-9-]+)", destination: "/presentaciones/index.html" },
+    ];
+  },
   async headers() {
     return [
       {
