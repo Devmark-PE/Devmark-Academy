@@ -157,7 +157,7 @@ export default function Formulario({ cursos, cursoInicial, grupoInicial }: { cur
               <span>
                 <b>Matrícula y cuotas: {formatoPrecio(totalEnCuotas(grupo.plan), grupo.plan.moneda)}</b>
                 <span className="blando">
-                  Matrícula {formatoPrecio(grupo.plan.matricula, grupo.plan.moneda)} + {grupo.plan.cuotas.length} cuotas de {formatoPrecio(grupo.plan.cuotas[0]?.monto ?? 0, grupo.plan.moneda)}
+                  {grupo.plan.matricula > 0 ? `Matrícula ${formatoPrecio(grupo.plan.matricula, grupo.plan.moneda)} + ` : ""}{grupo.plan.cuotas.length} {grupo.plan.cuotas.length === 1 ? "cuota" : "cuotas"} de {formatoPrecio(grupo.plan.cuotas[0]?.monto ?? 0, grupo.plan.moneda)}
                 </span>
               </span>
             </label>

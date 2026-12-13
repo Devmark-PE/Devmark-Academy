@@ -29,7 +29,7 @@ export function TablaGrupos({ curso, grupos }: { curso: string; grupos: Grupo[] 
                 <dt>En cuotas</dt>
                 <dd>{formatoPrecio(totalEnCuotas(p), p.moneda)}</dd>
                 <span className="blando">
-                  Matrícula {formatoPrecio(p.matricula, p.moneda)} + {p.cuotas.length} × {formatoPrecio(p.cuotas[0]?.monto ?? 0, p.moneda)}
+                  {p.matricula > 0 ? `Matrícula ${formatoPrecio(p.matricula, p.moneda)} + ` : ""}{p.cuotas.length} × {formatoPrecio(p.cuotas[0]?.monto ?? 0, p.moneda)}
                 </span>
               </div>
               <div className="grupo-completo">

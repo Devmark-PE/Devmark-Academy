@@ -154,7 +154,7 @@ export function mensajeWhatsapp(d: DatosInscripcion, curso: Curso | null, grupo:
       `*Forma de pago:* ${
         d.formaPago === "COMPLETO"
           ? `pago completo de ${formatoPrecio(p.pagoCompleto, p.moneda)}`
-          : `matrícula de ${formatoPrecio(p.matricula, p.moneda)} y ${p.cuotas.length} cuota${p.cuotas.length === 1 ? "" : "s"} (${formatoPrecio(totalEnCuotas(p), p.moneda)} en total)`
+          : `${p.matricula > 0 ? `matrícula de ${formatoPrecio(p.matricula, p.moneda)} y ` : ""}${p.cuotas.length} cuota${p.cuotas.length === 1 ? "" : "s"} (${formatoPrecio(totalEnCuotas(p), p.moneda)} en total)`
       }`,
     );
   } else l.push(`*Forma de pago:* ${d.formaPago === "COMPLETO" ? "pago completo" : "matrícula y cuotas"}`);
